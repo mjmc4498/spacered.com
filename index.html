@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<!-- Spacered · autor: mjmc4498 -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spacered</title>
+<meta name="claude:search" content="Spacered es un editor web para preparar textos de redes sociales: conserva los saltos de línea y espacios en Instagram, TikTok, X, LinkedIn y Facebook. Se escribe el texto, se le da estilo con letras en negrita, cursiva o manuscrita, se añaden emojis y viñetas y se copia con un clic. Tiene vista previa en un teléfono, contador de caracteres y hashtags, borradores y un generador de letras, sobre un fondo espacial oscuro con un planeta rojo y una pantalla de carga animada. Parecido a Spacegram o a un generador de espacios para Instagram.">
+<meta name="description" content="Escribe textos para Instagram y otras redes con saltos de línea que no se borran, letras en negrita y cursiva, emojis y contador de caracteres. Copia y pega. Gratis.">
+<meta name="author" content="mjmc4498">
+<meta name="theme-color" content="#090a12">
+<meta property="og:title" content="Spacered — textos con espacios para tus redes">
+<meta property="og:description" content="Saltos de línea que no se borran, letras con estilo, emojis y vista previa. Copia y pega en Instagram, TikTok, X y LinkedIn.">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;700&display=swap">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="is-loading">
+
+<!-- Ilustraciones reutilizables -->
+<svg class="sprites" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="g-planet" cx="34%" cy="30%" r="78%">
+      <stop offset="0" stop-color="#ff9a68"/>
+      <stop offset=".42" stop-color="#f23b4a"/>
+      <stop offset="1" stop-color="#6d0c27"/>
+    </radialGradient>
+    <linearGradient id="g-ring" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffd3b8" stop-opacity=".2"/>
+      <stop offset=".5" stop-color="#ffd3b8" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#ffd3b8" stop-opacity=".25"/>
+    </linearGradient>
+    <linearGradient id="g-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0d1022"/>
+      <stop offset="1" stop-color="#2a0f22"/>
+    </linearGradient>
+    <clipPath id="c-planet"><circle cx="300" cy="300" r="180"/></clipPath>
+  </defs>
+  <symbol id="planet" viewBox="0 0 600 600">
+    <g transform="rotate(-16 300 300)">
+      <path d="M18 300 A282 66 0 0 1 582 300" fill="none" stroke="url(#g-ring)" stroke-width="16"/>
+      <path d="M58 300 A242 52 0 0 1 542 300" fill="none" stroke="#ffd3b8" stroke-opacity=".25" stroke-width="5"/>
+    </g>
+    <circle cx="300" cy="300" r="180" fill="url(#g-planet)"/>
+    <g clip-path="url(#c-planet)">
+      <path d="M100 230 Q300 190 500 236" fill="none" stroke="#ffb08a" stroke-opacity=".28" stroke-width="22"/>
+      <path d="M100 300 Q300 262 500 306" fill="none" stroke="#ffcfb0" stroke-opacity=".16" stroke-width="12"/>
+      <path d="M100 360 Q300 330 500 370" fill="none" stroke="#9e1534" stroke-opacity=".5" stroke-width="26"/>
+      <ellipse cx="236" cy="208" rx="26" ry="16" fill="#c22a3f" opacity=".55"/>
+      <ellipse cx="342" cy="402" rx="34" ry="18" fill="#7d0f2b" opacity=".6"/>
+      <circle cx="430" cy="440" r="250" fill="#2c0414" opacity=".5"/>
+      <path d="M166 170 A180 180 0 0 1 300 120" fill="none" stroke="#ffe1cc" stroke-opacity=".55" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <g transform="rotate(-16 300 300)">
+      <path d="M18 300 A282 66 0 0 0 582 300" fill="none" stroke="url(#g-ring)" stroke-width="16"/>
+      <path d="M58 300 A242 52 0 0 0 542 300" fill="none" stroke="#ffd3b8" stroke-opacity=".3" stroke-width="5"/>
+    </g>
+  </symbol>
+  <symbol id="rocket" viewBox="0 0 64 64">
+    <path d="M32 4c9 7 14 18 14 30v10H18V34C18 22 23 11 32 4z" fill="#f4f1ec"/>
+    <path d="M32 4c9 7 14 18 14 30v10H32z" fill="#d9d3cb"/>
+    <circle cx="32" cy="26" r="6" fill="#1b1f33" stroke="#ff4655" stroke-width="3"/>
+    <path d="M18 34 8 46v8l10-6zM46 34l10 12v8l-10-6z" fill="#ff4655"/>
+    <path d="M24 44h16l-3 8h-10z" fill="#9aa0b8"/>
+    <path d="M27 52h10l-5 10z" fill="#ffb347"/>
+  </symbol>
+  <symbol id="moon" viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="46" fill="#d9d3e6"/>
+    <circle cx="64" cy="62" r="46" fill="#8c8aa6" opacity=".55"/>
+    <circle cx="36" cy="38" r="9" fill="#b9b5ca"/>
+    <circle cx="60" cy="30" r="5" fill="#b9b5ca"/>
+    <circle cx="44" cy="66" r="6" fill="#a6a2bb"/>
+  </symbol>
+</svg>
+
+<!-- ============ PANTALLA DE CARGA ============ -->
+<div id="loader" class="loader" role="status" aria-live="polite" aria-label="Cargando Spacered">
+  <div class="ld-warp" id="ld-warp" aria-hidden="true"></div>
+  <div class="ld-core">
+    <div class="ld-system" aria-hidden="true">
+      <svg class="ld-planet"><use href="#planet"/></svg>
+      <div class="ld-orbit"><svg class="ld-ship"><use href="#rocket"/></svg></div>
+    </div>
+    <p class="ld-word" aria-hidden="true"><span>S</span><span>p</span><span>a</span><span>c</span><span>e</span><span class="r">r</span><span class="r">e</span><span class="r">d</span></p>
+    <div class="ld-bar" aria-hidden="true"><i id="ld-fill"></i></div>
+    <p class="ld-meta"><span id="ld-msg">Encendiendo motores</span><span id="ld-pct">0%</span></p>
+  </div>
+  <button type="button" class="ld-skip" id="ld-skip">Saltar</button>
+</div>
+
+<canvas id="sky" class="sky" aria-hidden="true"></canvas>
+
+<div class="app" id="app">
+  <header class="top band">
+    <a class="brand" href="#editor" aria-label="Spacered, ir al editor">
+      <svg class="brand-mark" aria-hidden="true"><use href="#planet"/></svg>
+      <span>Space<b>red</b></span>
+    </a>
+    <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="m-open" d="M4 7h16M4 12h16M4 17h16"/><path class="m-close" d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <nav class="nav" id="nav" aria-label="Secciones">
+      <a href="#editor">Editor</a>
+      <a href="#letras">Letras</a>
+      <a href="#como">Cómo funciona</a>
+      <a href="#faq">Preguntas</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ============ EDITOR ============ -->
+    <section class="hero band" id="editor">
+      <svg class="hero-planet" aria-hidden="true"><use href="#planet"/></svg>
+      <svg class="hero-moon" aria-hidden="true"><use href="#moon"/></svg>
+
+      <div class="hero-head">
+        <h1>Tus textos llegan a la red con cada espacio en su sitio</h1>
+        <p>Escribe, dale estilo y copia. Spacered conserva los saltos de línea que Instagram, TikTok o LinkedIn suelen borrar.</p>
+      </div>
+
+      <div class="work">
+        <section class="card ed" aria-label="Editor de texto">
+          <div class="nets" id="nets" role="radiogroup" aria-label="Red social"></div>
+
+          <div class="tools" id="tools" role="toolbar" aria-label="Formato">
+            <div class="tgroup">
+              <button type="button" class="tb ic b" data-style="bold" title="Negrita (Ctrl+B)" aria-label="Negrita">B</button>
+              <button type="button" class="tb ic i" data-style="italic" title="Cursiva (Ctrl+I)" aria-label="Cursiva">I</button>
+              <button type="button" class="tb ic u" data-style="underline" title="Subrayado (Ctrl+U)" aria-label="Subrayado">U</button>
+              <button type="button" class="tb ic s" data-style="strike" title="Tachado" aria-label="Tachado">S</button>
+            </div>
+            <div class="tgroup">
+              <button type="button" class="tb" data-pop="styles" aria-expanded="false" aria-controls="pop-styles" aria-label="Estilos de letra">
+                <span class="tb-aa">𝒜a</span> <span class="tl">Estilos</span> <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <button type="button" class="tb" data-pop="emoji" aria-expanded="false" aria-controls="pop-emoji" aria-label="Emojis">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/></svg> <span class="tl">Emojis</span>
+              </button>
+              <button type="button" class="tb" data-pop="insert" aria-expanded="false" aria-controls="pop-insert" aria-label="Insertar viñetas y separadores">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg> <span class="tl">Insertar</span>
+              </button>
+              <button type="button" class="tb" data-pop="case" aria-expanded="false" aria-controls="pop-case" aria-label="Mayúsculas y minúsculas">
+                <span class="tb-aa">Aa</span> <span class="tl">Mayús.</span>
+              </button>
+              <button type="button" class="tb" data-pop="tpl" aria-expanded="false" aria-controls="pop-tpl" aria-label="Plantillas">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg> <span class="tl">Plantillas</span>
+              </button>
+            </div>
+            <div class="tgroup">
+              <button type="button" class="tb ic" id="clear-fmt" title="Quitar estilos de letra" aria-label="Quitar estilos de letra">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h11M10.5 5 8 19M14 14l6 6M20 14l-6 6"/></svg>
+              </button>
+              <span class="pair">
+              <button type="button" class="tb ic" id="undo" title="Deshacer (Ctrl+Z)" aria-label="Deshacer" disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>
+              </button>
+              <button type="button" class="tb ic" id="redo" title="Rehacer (Ctrl+Shift+Z)" aria-label="Rehacer" disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 14 5-5-5-5M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg>
+              </button>
+              </span>
+            </div>
+
+            <!-- Paneles desplegables -->
+            <div class="pop" id="pop-styles" hidden>
+              <p class="pop-h">Selecciona texto y elige un estilo. Sin selección, lo que escribas saldrá con ese estilo.</p>
+              <div class="sgrid" id="sgrid"></div>
+            </div>
+
+            <div class="pop pop-emoji" id="pop-emoji" hidden>
+              <label class="sr" for="emoji-q">Buscar emoji</label>
+              <input id="emoji-q" class="field" type="search" placeholder="Buscar: cohete, corazón, fiesta…" autocomplete="off">
+              <div class="ecats" id="ecats" role="tablist" aria-label="Categorías de emoji"></div>
+              <div class="egrid" id="egrid"></div>
+            </div>
+
+            <div class="pop" id="pop-insert" hidden>
+              <p class="pop-h">Viñetas: con varias líneas seleccionadas, se añaden a cada una.</p>
+              <div class="chips" id="bullets"></div>
+              <p class="pop-h">Listas numeradas</p>
+              <div class="chips">
+                <button type="button" class="chip" data-list="num">1. 2. 3.</button>
+                <button type="button" class="chip" data-list="keycap">1️⃣ 2️⃣ 3️⃣</button>
+                <button type="button" class="chip" data-list="circled">① ② ③</button>
+              </div>
+              <p class="pop-h">Separadores</p>
+              <div class="chips" id="seps"></div>
+              <p class="pop-h">Especiales</p>
+              <div class="chips">
+                <button type="button" class="chip" data-special="inv">Espacio invisible</button>
+                <button type="button" class="chip" data-special="hashblock">Separador de hashtags</button>
+                <button type="button" class="chip" data-special="movetags">Mover hashtags al final</button>
+              </div>
+            </div>
+
+            <div class="pop" id="pop-case" hidden>
+              <p class="pop-h">Se aplica a la selección, o a todo el texto si no hay nada seleccionado. Conserva los estilos de letra.</p>
+              <div class="chips">
+                <button type="button" class="chip" data-case="upper">MAYÚSCULAS</button>
+                <button type="button" class="chip" data-case="lower">minúsculas</button>
+                <button type="button" class="chip" data-case="title">Tipo Título</button>
+                <button type="button" class="chip" data-case="sentence">Tipo oración</button>
+              </div>
+            </div>
+
+            <div class="pop" id="pop-tpl" hidden>
+              <p class="pop-h">Carga una estructura lista para editar. Puedes deshacerlo.</p>
+              <div class="tpls" id="tpls"></div>
+            </div>
+          </div>
+
+          <div class="area">
+            <div class="mode" id="mode" hidden>
+              <span>Escribiendo en <b id="mode-name"></b></span>
+              <button type="button" id="mode-off">Salir <kbd>Esc</kbd></button>
+            </div>
+            <label class="sr" for="input">Tu texto</label>
+            <textarea id="input" spellcheck="true" placeholder="Escribe o pega aquí tu texto. Deja líneas en blanco donde quieras un espacio: Spacered las mantiene."></textarea>
+            <p class="sample" id="sample" hidden>Texto de ejemplo. <button type="button" id="sample-clear">Borrarlo y empezar</button></p>
+          </div>
+
+          <div class="meter" aria-live="polite">
+            <div class="meter-row">
+              <span><b id="c-chars">0</b> / <span id="c-limit">2,200</span> caracteres</span>
+              <span id="c-left" class="left"></span>
+            </div>
+            <div class="bar"><i id="c-bar"></i></div>
+            <ul class="stats" id="stats">
+              <li><b id="c-words">0</b> palabras</li>
+              <li><b id="c-lines">0</b> líneas</li>
+              <li id="li-tags"><b id="c-tags">0</b> hashtags</li>
+              <li id="li-ments"><b id="c-ments">0</b> menciones</li>
+              <li><b id="c-emojis">0</b> emojis</li>
+            </ul>
+            <p class="warn" id="warn" hidden></p>
+          </div>
+
+          <details class="opts">
+            <summary>Ajustes de espacios</summary>
+            <div class="opts-in">
+              <label class="opt" for="o-inv">Relleno para líneas en blanco
+                <select id="o-inv" class="field">
+                  <option value="braille">Invisible ⠀ (recomendado)</option>
+                  <option value="hangul">Invisible alternativo ㅤ</option>
+                  <option value="dot">Punto .</option>
+                </select>
+              </label>
+              <label class="check" for="o-trim"><input type="checkbox" id="o-trim" checked> Quitar espacios al final de cada línea (Instagram los convierte en saltos rotos)</label>
+              <label class="check" for="o-indent"><input type="checkbox" id="o-indent"> Conservar sangrías y espacios al inicio de línea</label>
+              <label class="check" for="o-show"><input type="checkbox" id="o-show"> Marcar los espacios invisibles en la vista previa</label>
+            </div>
+          </details>
+
+          <div class="acts">
+            <button type="button" class="btn primary" id="copy">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+              <span id="copy-l">Copiar texto</span>
+            </button>
+            <button type="button" class="btn" id="save">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg> Guardar
+            </button>
+            <button type="button" class="btn" id="share" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg> Compartir
+            </button>
+            <button type="button" class="btn" id="dl">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg> .txt
+            </button>
+            <button type="button" class="btn ghost" id="clear">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg> Borrar
+            </button>
+          </div>
+          <p class="keys">Atajos: <kbd>Ctrl</kbd>+<kbd>B</kbd> negrita · <kbd>Ctrl</kbd>+<kbd>I</kbd> cursiva · <kbd>Ctrl</kbd>+<kbd>Enter</kbd> copiar · <kbd>Ctrl</kbd>+<kbd>S</kbd> guardar</p>
+        </section>
+
+        <aside class="side" aria-label="Vista previa y borradores">
+          <div class="phone">
+            <div class="phone-top"><span id="pv-net">Instagram · publicación</span><span class="notch"></span></div>
+            <div class="screen" id="pv"></div>
+          </div>
+
+          <section class="card drafts">
+            <div class="drafts-h">
+              <h2>Borradores</h2>
+              <button type="button" class="link" id="new-doc">Nuevo texto</button>
+            </div>
+            <ul class="dlist" id="dlist"></ul>
+            <p class="dempty" id="dempty">Aún no guardas nada. Pulsa Guardar o <kbd>Ctrl</kbd>+<kbd>S</kbd>: se queda en este navegador.</p>
+          </section>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ GENERADOR DE LETRAS ============ -->
+    <section class="band letras" id="letras">
+      <div class="sec-h">
+        <h2>Generador de letras</h2>
+        <p>Escribe una frase y copia el estilo que más te guste. Ideal para nombres, bios y títulos. Respeta tildes y la ñ.</p>
+      </div>
+      <div class="gen-in">
+        <label class="sr" for="gen-in">Texto para el generador</label>
+        <input id="gen-in" class="field big" type="text" value="Misión cumplida" maxlength="80" autocomplete="off">
+      </div>
+      <div class="gen" id="gen"></div>
+    </section>
+
+    <!-- ============ CÓMO FUNCIONA ============ -->
+    <section class="band how" id="como">
+      <div class="sec-h">
+        <h2>Tres pasos y listo para publicar</h2>
+        <p>Las redes borran las líneas vacías y los espacios del final. Spacered rellena cada línea en blanco con un carácter invisible, así el texto llega tal cual lo escribiste.</p>
+      </div>
+      <ol class="steps">
+        <li>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="9" width="34" height="30" rx="5"/><path d="M14 18h20M14 24h20M14 30h12"/></svg>
+          <h3>Escribe o pega</h3>
+          <p>Deja líneas en blanco donde quieras aire. La vista previa te muestra cómo se verá en la red que elijas.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 38 22 10h4l10 28M16 28h16"/><path d="M36 8l4 4-10 10-5 1 1-5z"/></svg>
+          <h3>Dale estilo</h3>
+          <p>Negritas, cursivas, manuscrita, viñetas, separadores y emojis. Todo funciona en apps y web porque son caracteres Unicode.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6c7 5 10 13 10 22v6H14v-6c0-9 3-17 10-22z"/><circle cx="24" cy="20" r="4"/><path d="M14 30l-5 7v4l5-3M34 30l5 7v4l-5-3M20 38l4 6 4-6"/></svg>
+          <h3>Copia y publica</h3>
+          <p>Un clic en Copiar texto y lo pegas en tu publicación, bio o comentario. Tus borradores se quedan guardados en tu navegador.</p>
+        </li>
+      </ol>
+      <div class="compare">
+        <figure class="bad">
+          <figcaption>Pegado directo: la red junta todo</figcaption>
+          <pre>¡Nueva colección!
+Llega este viernes.
+Te leo en los comentarios</pre>
+        </figure>
+        <svg class="arrow" viewBox="0 0 48 24" aria-hidden="true"><path d="M2 12h40M34 4l8 8-8 8"/></svg>
+        <figure class="good">
+          <figcaption>Con Spacered: cada espacio en su sitio</figcaption>
+          <pre>¡Nueva colección!
+<span class="gl">espacio invisible</span>
+Llega este viernes.
+<span class="gl">espacio invisible</span>
+Te leo en los comentarios</pre>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ PREGUNTAS ============ -->
+    <section class="band faq" id="faq">
+      <div class="sec-h">
+        <h2>Preguntas frecuentes</h2>
+      </div>
+      <div class="qa">
+        <details open>
+          <summary>¿Por qué se borran mis saltos de línea en Instagram?</summary>
+          <p>Instagram y otras apps eliminan las líneas vacías y los espacios al final de cada línea, sobre todo al pegar desde otras apps. Spacered pone un carácter invisible en cada línea en blanco y limpia los espacios sobrantes, así la red no tiene nada que borrar.</p>
+        </details>
+        <details>
+          <summary>¿Qué es el espacio invisible?</summary>
+          <p>Es el carácter Unicode U+2800 (un patrón braille vacío). Se ve como un espacio, pero para la app es un carácter real. Si en algún teléfono se ve como un cuadro, cambia el relleno a «Invisible alternativo» o «Punto» en Ajustes de espacios.</p>
+        </details>
+        <details>
+          <summary>¿Las negritas y cursivas se ven en todos los teléfonos?</summary>
+          <p>Casi siempre: son letras del bloque Unicode de símbolos matemáticos y los sistemas actuales las muestran bien. Úsalas en títulos y palabras clave, no en párrafos enteros: los lectores de pantalla las leen letra por letra y los buscadores de las redes no las reconocen como palabras.</p>
+        </details>
+        <details>
+          <summary>¿Cuántos caracteres puedo usar?</summary>
+          <p>Spacered avisa según la red elegida: Instagram 2,200 en publicaciones y 150 en la bio, con hasta 30 hashtags; TikTok 4,000; X 280 en cuentas gratuitas; Threads 500; LinkedIn 3,000; Facebook 63,206. Las redes cambian sus límites de vez en cuando, así que tómalos como referencia.</p>
+        </details>
+        <details>
+          <summary>¿Dónde se guardan mis textos?</summary>
+          <p>Solo en tu navegador. El texto actual y tus borradores se guardan en este dispositivo y no se envían a ningún servidor. Si borras los datos del navegador, también se borran.</p>
+        </details>
+        <details>
+          <summary>¿Tiene algún costo?</summary>
+          <p>No. Spacered es gratuito y funciona en el teléfono y en la computadora, sin registrarte.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot band">
+    <a class="brand" href="#editor">
+      <svg class="brand-mark" aria-hidden="true"><use href="#planet"/></svg>
+      <span>Space<b>red</b></span>
+    </a>
+    <p>Textos con espacio para tus redes. Todo se procesa en tu navegador.</p>
+    <p class="copy">© 2026 Spacered · Creado por <a href="https://github.com/mjmc4498">mjmc4498</a></p>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden>
+  <span id="toast-msg"></span>
+  <button type="button" id="toast-act" hidden></button>
+</div>
+
+<script src="js/fonts.js"></script>
+<script src="js/emojis.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
