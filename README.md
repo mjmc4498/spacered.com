@@ -3,8 +3,7 @@
 **Textos con espacio para tus redes.** Spacered es un editor web gratuito para preparar publicaciones de Instagram, TikTok, X, Threads, LinkedIn y Facebook. Conserva los saltos de línea y las líneas en blanco que las redes suelen borrar, permite dar estilo a las letras (negrita, cursiva, manuscrita y más), añadir emojis y viñetas, y copiar el resultado con un clic.
 
 - **Autor:** [mjmc4498](https://github.com/mjmc4498)
-- **Versión en línea:** <https://mjmc4498.github.io/spacered.com/>
-- **Dominio previsto:** spacered.com (ver [Publicar en spacered.com](#publicar-en-spaceredcom))
+- **Sitio:** <https://spacered.com> (alojado en GitHub Pages; ver [Publicar en spacered.com](#publicar-en-spaceredcom) para el estado del DNS)
 - **Tecnología:** HTML, CSS y JavaScript puros. Sin dependencias, sin servidor, sin compilación.
 
 ---
@@ -339,6 +338,7 @@ Si borras los datos del navegador o usas una ventana privada, esta información 
 spacered.com/
 ├── index.html        Estructura de la página, ilustraciones SVG y pantalla de carga
 ├── favicon.svg       Icono del sitio
+├── CNAME             Dominio propio para GitHub Pages (spacered.com)
 ├── README.md         Este documento
 ├── css/
 │   └── styles.css    Estilos, tema espacial y reglas responsive
@@ -376,24 +376,54 @@ Luego abre <http://localhost:8765> en el navegador.
 
 Spacered es un sitio estático: basta con subir la carpeta a cualquier hosting.
 
-### Opción A: GitHub Pages
+### Opción A: GitHub Pages (configuración actual)
 
-> GitHub Pages ya está activo en este repositorio (rama `main`, carpeta raíz) y sirve el sitio en <https://mjmc4498.github.io/spacered.com/>. Para usar el dominio propio solo faltan los pasos 3 a 5.
+**Estado:**
 
-1. En GitHub, abre el repositorio → **Settings** → **Pages**.
-2. En *Source*, elige **Deploy from a branch**, rama `main`, carpeta `/ (root)`, y guarda.
-3. En *Custom domain*, escribe `spacered.com` y guarda. GitHub creará un archivo `CNAME` en el repositorio.
-4. En el proveedor de tu dominio, crea estos registros DNS:
+| Paso | Estado |
+|---|---|
+| GitHub Pages activo (rama `main`, carpeta raíz) | Hecho |
+| Dominio propio `spacered.com` (archivo `CNAME` en el repositorio) | Hecho |
+| Registros DNS apuntando a GitHub | **Pendiente:** se hace en el proveedor del dominio |
+| Certificado HTTPS y **Enforce HTTPS** | Pendiente: después del DNS |
 
-   | Tipo | Nombre | Valor |
-   |---|---|---|
-   | A | @ | 185.199.108.153 |
-   | A | @ | 185.199.109.153 |
-   | A | @ | 185.199.110.153 |
-   | A | @ | 185.199.111.153 |
-   | CNAME | www | mjmc4498.github.io |
+> Mientras el DNS no apunte a GitHub, <https://mjmc4498.github.io/spacered.com/> redirige a spacered.com, que aún muestra el servidor anterior. El sitio vuelve a verse en cuanto el DNS cambie.
 
-5. Cuando el dominio se verifique, activa **Enforce HTTPS**.
+**1. Cambia los registros DNS** en el panel donde administras `spacered.com` (los servidores de nombres actuales son de PublicDomainRegistry / `orderbox-dns.com`, así que normalmente es el panel de la empresa donde compraste el dominio):
+
+| Acción | Tipo | Nombre / Host | Valor |
+|---|---|---|---|
+| **Eliminar** | A | @ | 119.59.104.42 |
+| Agregar | A | @ | 185.199.108.153 |
+| Agregar | A | @ | 185.199.109.153 |
+| Agregar | A | @ | 185.199.110.153 |
+| Agregar | A | @ | 185.199.111.153 |
+| **Cambiar** | CNAME | www | `mjmc4498.github.io` (hoy apunta a `spacered.com`) |
+
+Opcional, para IPv6:
+
+| Acción | Tipo | Nombre / Host | Valor |
+|---|---|---|---|
+| Agregar | AAAA | @ | 2606:50c0:8000::153 |
+| Agregar | AAAA | @ | 2606:50c0:8001::153 |
+| Agregar | AAAA | @ | 2606:50c0:8002::153 |
+| Agregar | AAAA | @ | 2606:50c0:8003::153 |
+
+Algunos paneles usan el dominio completo (`spacered.com`) o lo dejan vacío en lugar de `@`.
+
+**2. Espera la propagación.** Suele tardar de unos minutos a unas horas (como máximo 48 h). Puedes comprobarlo con:
+
+```bash
+dig +short spacered.com
+```
+
+Debe responder solo con las cuatro direcciones `185.199.x.153`.
+
+**3. Activa HTTPS.** Cuando GitHub detecte el DNS correcto, emitirá un certificado gratuito. Entonces ve a **Settings** → **Pages** y marca **Enforce HTTPS**.
+
+**4. Opcional: verifica el dominio** en tu cuenta de GitHub (**Settings** de tu perfil → **Pages** → **Add a domain**). GitHub te pedirá un registro `TXT`; así nadie más podrá usar `spacered.com` en otro repositorio.
+
+> Para montar esto desde cero en otro repositorio: **Settings** → **Pages** → *Source* **Deploy from a branch** (`main`, `/ (root)`) → *Custom domain* `spacered.com`, y después los pasos 1 a 4.
 
 > GitHub Pages con un repositorio **privado** requiere un plan de pago (GitHub Pro, Team o Enterprise). Con el plan gratuito, el repositorio debe ser público.
 
