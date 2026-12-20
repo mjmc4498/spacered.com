@@ -3,7 +3,8 @@
 **Textos con espacio para tus redes.** Spacered es un editor web gratuito para preparar publicaciones de Instagram, TikTok, X, Threads, LinkedIn y Facebook. Conserva los saltos de línea y las líneas en blanco que las redes suelen borrar, permite dar estilo a las letras (negrita, cursiva, manuscrita y más), añadir emojis y viñetas, y copiar el resultado con un clic.
 
 - **Autor:** [mjmc4498](https://github.com/mjmc4498)
-- **Sitio:** spacered.com
+- **Versión en línea:** <https://mjmc4498.github.io/spacered.com/>
+- **Dominio previsto:** spacered.com (ver [Publicar en spacered.com](#publicar-en-spaceredcom))
 - **Tecnología:** HTML, CSS y JavaScript puros. Sin dependencias, sin servidor, sin compilación.
 
 ---
@@ -376,6 +377,8 @@ Luego abre <http://localhost:8765> en el navegador.
 Spacered es un sitio estático: basta con subir la carpeta a cualquier hosting.
 
 ### Opción A: GitHub Pages
+
+> GitHub Pages ya está activo en este repositorio (rama `main`, carpeta raíz) y sirve el sitio en <https://mjmc4498.github.io/spacered.com/>. Para usar el dominio propio solo faltan los pasos 3 a 5.
 
 1. En GitHub, abre el repositorio → **Settings** → **Pages**.
 2. En *Source*, elige **Deploy from a branch**, rama `main`, carpeta `/ (root)`, y guarda.
